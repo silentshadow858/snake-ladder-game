@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake and Ladder Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🐍 Snake and Ladder Game 🪜</h1>
+        
+        <!-- Setup Screen -->
+        <div id="setupScreen" class="screen">
+            <h2>Game Setup</h2>
+            <div class="setup-form">
+                <label for="playerCount">Number of Players (2-4):</label>
+                <select id="playerCount">
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+                
+                <div id="playerInputs"></div>
+                
+                <button onclick="startGame()">Start Game</button>
+            </div>
+        </div>
+        
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen hidden">
+            <div class="game-wrapper">
+                <div class="info-panel">
+                    <h2 id="currentPlayer">Player's Turn</h2>
+                    <div class="player-stats">
+                        <div id="playerStats"></div>
+                    </div>
+                </div>
+                
+                <div class="board-container">
+                    <div id="gameBoard" class="game-board"></div>
+                </div>
+                
+                <div class="control-panel">
+                    <button id="rollButton" onclick="rollDice()">🎲 Roll Dice</button>
+                    <p id="diceResult"></p>
+                    <p id="moveMessage"></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- End Screen -->
+        <div id="endScreen" class="screen hidden">
+            <h2 id="winnerMessage"></h2>
+            <button onclick="location.reload()">Play Again</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

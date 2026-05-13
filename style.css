@@ -1,0 +1,266 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+h1 {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 2.5em;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin: 20px 0;
+}
+
+.screen {
+    padding: 40px;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen.hidden {
+    display: none;
+}
+
+/* Setup Screen */
+.setup-form {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.setup-form label {
+    display: block;
+    margin: 20px 0 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+.setup-form select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 2px solid #667eea;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+#playerInputs {
+    margin: 20px 0;
+}
+
+.player-input {
+    margin-bottom: 15px;
+}
+
+.player-input input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.player-input input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Game Screen */
+.game-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    width: 100%;
+}
+
+.info-panel {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+#currentPlayer {
+    font-size: 1.8em;
+    color: #667eea;
+    margin-bottom: 20px;
+}
+
+.player-stats {
+    font-size: 0.9em;
+}
+
+.player-stat {
+    padding: 10px;
+    margin: 10px 0;
+    background: white;
+    border-left: 4px solid #667eea;
+    border-radius: 5px;
+}
+
+.player-stat .name {
+    font-weight: bold;
+    color: #333;
+}
+
+.player-stat .position {
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Board */
+.board-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-board {
+    width: 400px;
+    height: 400px;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 2px;
+    background: #ddd;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.cell {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: white;
+    position: relative;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.cell:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.cell-number {
+    font-size: 0.8em;
+    opacity: 0.7;
+}
+
+.player-token {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    border: 2px solid white;
+}
+
+.player1 { background: #FF6B6B; }
+.player2 { background: #4ECDC4; }
+.player3 { background: #FFE66D; }
+.player4 { background: #95E1D3; }
+
+/* Control Panel */
+.control-panel {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 20px;
+}
+
+#rollButton {
+    max-width: 300px;
+    margin: 0 auto;
+    padding: 15px 40px;
+    font-size: 1.2em;
+}
+
+#diceResult {
+    margin-top: 15px;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #667eea;
+}
+
+#moveMessage {
+    margin-top: 10px;
+    font-size: 1em;
+    color: #666;
+}
+
+/* End Screen */
+#winnerMessage {
+    font-size: 2.5em;
+    color: #FFD700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin: 30px 0;
+}
+
+@media (max-width: 768px) {
+    .game-wrapper {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-board {
+        width: 100%;
+        max-width: 350px;
+        height: 350px;
+    }
+    
+    h1 {
+        font-size: 1.8em;
+    }
+}
